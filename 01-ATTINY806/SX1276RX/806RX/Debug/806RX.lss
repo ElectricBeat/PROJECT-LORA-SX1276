@@ -1,0 +1,1188 @@
+
+806RX.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         00000000  00803e00  00803e00  0000066e  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         000005fa  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          00000005  00803e00  00803e00  0000066e  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  0000066e  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000006a0  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 000000a0  00000000  00000000  000006e0  2**3
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00002412  00000000  00000000  00000780  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 0000167f  00000000  00000000  00002b92  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   00000aa4  00000000  00000000  00004211  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  00000118  00000000  00000000  00004cb8  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    00000cd4  00000000  00000000  00004dd0  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00000ac2  00000000  00000000  00005aa4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000050  00000000  00000000  00006566  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	1e c0       	rjmp	.+60     	; 0x3e <__ctors_end>
+   2:	2d c0       	rjmp	.+90     	; 0x5e <__bad_interrupt>
+   4:	2c c0       	rjmp	.+88     	; 0x5e <__bad_interrupt>
+   6:	2b c0       	rjmp	.+86     	; 0x5e <__bad_interrupt>
+   8:	2a c0       	rjmp	.+84     	; 0x5e <__bad_interrupt>
+   a:	29 c0       	rjmp	.+82     	; 0x5e <__bad_interrupt>
+   c:	28 c0       	rjmp	.+80     	; 0x5e <__bad_interrupt>
+   e:	27 c0       	rjmp	.+78     	; 0x5e <__bad_interrupt>
+  10:	26 c0       	rjmp	.+76     	; 0x5e <__bad_interrupt>
+  12:	25 c0       	rjmp	.+74     	; 0x5e <__bad_interrupt>
+  14:	24 c0       	rjmp	.+72     	; 0x5e <__bad_interrupt>
+  16:	23 c0       	rjmp	.+70     	; 0x5e <__bad_interrupt>
+  18:	22 c0       	rjmp	.+68     	; 0x5e <__bad_interrupt>
+  1a:	21 c0       	rjmp	.+66     	; 0x5e <__bad_interrupt>
+  1c:	20 c0       	rjmp	.+64     	; 0x5e <__bad_interrupt>
+  1e:	1f c0       	rjmp	.+62     	; 0x5e <__bad_interrupt>
+  20:	1e c0       	rjmp	.+60     	; 0x5e <__bad_interrupt>
+  22:	1d c0       	rjmp	.+58     	; 0x5e <__bad_interrupt>
+  24:	1c c0       	rjmp	.+56     	; 0x5e <__bad_interrupt>
+  26:	1b c0       	rjmp	.+54     	; 0x5e <__bad_interrupt>
+  28:	1a c0       	rjmp	.+52     	; 0x5e <__bad_interrupt>
+  2a:	19 c0       	rjmp	.+50     	; 0x5e <__bad_interrupt>
+  2c:	18 c0       	rjmp	.+48     	; 0x5e <__bad_interrupt>
+  2e:	17 c0       	rjmp	.+46     	; 0x5e <__bad_interrupt>
+  30:	16 c0       	rjmp	.+44     	; 0x5e <__bad_interrupt>
+  32:	15 c0       	rjmp	.+42     	; 0x5e <__bad_interrupt>
+  34:	14 c0       	rjmp	.+40     	; 0x5e <__bad_interrupt>
+  36:	13 c0       	rjmp	.+38     	; 0x5e <__bad_interrupt>
+  38:	12 c0       	rjmp	.+36     	; 0x5e <__bad_interrupt>
+  3a:	11 c0       	rjmp	.+34     	; 0x5e <__bad_interrupt>
+  3c:	10 c0       	rjmp	.+32     	; 0x5e <__bad_interrupt>
+
+0000003e <__ctors_end>:
+  3e:	11 24       	eor	r1, r1
+  40:	1f be       	out	0x3f, r1	; 63
+  42:	cf ef       	ldi	r28, 0xFF	; 255
+  44:	cd bf       	out	0x3d, r28	; 61
+  46:	df e3       	ldi	r29, 0x3F	; 63
+  48:	de bf       	out	0x3e, r29	; 62
+
+0000004a <__do_clear_bss>:
+  4a:	2e e3       	ldi	r18, 0x3E	; 62
+  4c:	a0 e0       	ldi	r26, 0x00	; 0
+  4e:	be e3       	ldi	r27, 0x3E	; 62
+  50:	01 c0       	rjmp	.+2      	; 0x54 <.do_clear_bss_start>
+
+00000052 <.do_clear_bss_loop>:
+  52:	1d 92       	st	X+, r1
+
+00000054 <.do_clear_bss_start>:
+  54:	a5 30       	cpi	r26, 0x05	; 5
+  56:	b2 07       	cpc	r27, r18
+  58:	e1 f7       	brne	.-8      	; 0x52 <.do_clear_bss_loop>
+  5a:	43 d2       	rcall	.+1158   	; 0x4e2 <main>
+  5c:	cc c2       	rjmp	.+1432   	; 0x5f6 <_exit>
+
+0000005e <__bad_interrupt>:
+  5e:	d0 cf       	rjmp	.-96     	; 0x0 <__vectors>
+
+00000060 <SPI_init>:
+uint8_t read_ok						= 0;
+
+// --- SPI Initialization (Slave Mode) ---
+void SPI_init(void)
+{
+	PORTA.DIRSET					= PIN1_bm | PIN3_bm | CS_PIN;							// MOSI (PA1), SCK (PA3), CS (PA4) as output
+  60:	e0 e0       	ldi	r30, 0x00	; 0
+  62:	f4 e0       	ldi	r31, 0x04	; 4
+  64:	8a e1       	ldi	r24, 0x1A	; 26
+  66:	81 83       	std	Z+1, r24	; 0x01
+	PORTA.DIRCLR					= PIN2_bm;												// MISO (PA2) as input
+  68:	84 e0       	ldi	r24, 0x04	; 4
+  6a:	82 83       	std	Z+2, r24	; 0x02
+	PORTA.OUTSET					= CS_PIN;												// CS high initially
+  6c:	80 e1       	ldi	r24, 0x10	; 16
+  6e:	85 83       	std	Z+5, r24	; 0x05
+
+	SPI0.CTRLA						= SPI_ENABLE_bm | SPI_MASTER_bm | SPI_PRESC_DIV16_gc;	// Enable, Master, F_CPU/16
+  70:	e0 e2       	ldi	r30, 0x20	; 32
+  72:	f8 e0       	ldi	r31, 0x08	; 8
+  74:	83 e2       	ldi	r24, 0x23	; 35
+  76:	80 83       	st	Z, r24
+	SPI0.CTRLB						= 0;													// SPI Mode 0
+  78:	11 82       	std	Z+1, r1	; 0x01
+  7a:	08 95       	ret
+
+0000007c <SPI_transfer>:
+}
+
+// --- SPI Data Transfer ---
+uint8_t SPI_transfer(uint8_t data)
+{
+	SPI0.DATA = data;																		// Load data into SPI data register to start transmission
+  7c:	80 93 24 08 	sts	0x0824, r24	; 0x800824 <__RODATA_PM_OFFSET__+0x7f8824>
+	while (!(SPI0.INTFLAGS & SPI_IF_bm));													// Wait until transfer is complete (SPI Interrupt Flag is set)
+  80:	80 91 23 08 	lds	r24, 0x0823	; 0x800823 <__RODATA_PM_OFFSET__+0x7f8823>
+  84:	88 23       	and	r24, r24
+  86:	e4 f7       	brge	.-8      	; 0x80 <__EEPROM_REGION_LENGTH__>
+	return SPI0.DATA;																		// Return the data received from the slave
+  88:	80 91 24 08 	lds	r24, 0x0824	; 0x800824 <__RODATA_PM_OFFSET__+0x7f8824>
+}
+  8c:	08 95       	ret
+
+0000008e <SX1278_write>:
+
+// --- SX1278 Register Write ---
+// addr: Register address (MSB will be set for write operation)
+// val: Value to write to the register
+void SX1278_write(uint8_t addr, uint8_t val)
+{
+  8e:	0f 93       	push	r16
+  90:	1f 93       	push	r17
+  92:	cf 93       	push	r28
+  94:	df 93       	push	r29
+  96:	06 2f       	mov	r16, r22
+	PORTA.OUTCLR					= CS_PIN;												// Pull CS low to select LoRa module
+  98:	c0 e0       	ldi	r28, 0x00	; 0
+  9a:	d4 e0       	ldi	r29, 0x04	; 4
+  9c:	10 e1       	ldi	r17, 0x10	; 16
+  9e:	1e 83       	std	Y+6, r17	; 0x06
+	SPI_transfer(addr | 0x80);																// Send register address with MSB set (write command)
+  a0:	80 68       	ori	r24, 0x80	; 128
+  a2:	ec df       	rcall	.-40     	; 0x7c <SPI_transfer>
+	SPI_transfer(val);																		// Send the value to write
+  a4:	80 2f       	mov	r24, r16
+  a6:	ea df       	rcall	.-44     	; 0x7c <SPI_transfer>
+	PORTA.OUTSET					= CS_PIN;												// Pull CS high to deselect LoRa module
+  a8:	1d 83       	std	Y+5, r17	; 0x05
+}
+  aa:	df 91       	pop	r29
+  ac:	cf 91       	pop	r28
+  ae:	1f 91       	pop	r17
+  b0:	0f 91       	pop	r16
+  b2:	08 95       	ret
+
+000000b4 <SX1278_read>:
+
+// --- SX1278 Register Read ---
+// addr: Register address (MSB will be cleared for read operation)
+// Returns: Value read from the register
+uint8_t SX1278_read(uint8_t addr)
+{
+  b4:	1f 93       	push	r17
+  b6:	cf 93       	push	r28
+  b8:	df 93       	push	r29
+	PORTA.OUTCLR					= CS_PIN;												// Pull CS low to select LoRa module
+  ba:	c0 e0       	ldi	r28, 0x00	; 0
+  bc:	d4 e0       	ldi	r29, 0x04	; 4
+  be:	10 e1       	ldi	r17, 0x10	; 16
+  c0:	1e 83       	std	Y+6, r17	; 0x06
+	SPI_transfer(addr & 0x7F);																// Send register address with MSB cleared (read command)
+  c2:	8f 77       	andi	r24, 0x7F	; 127
+  c4:	db df       	rcall	.-74     	; 0x7c <SPI_transfer>
+	uint8_t val						= SPI_transfer(0x00);									// Send dummy byte to receive data from slave
+  c6:	80 e0       	ldi	r24, 0x00	; 0
+  c8:	d9 df       	rcall	.-78     	; 0x7c <SPI_transfer>
+	PORTA.OUTSET					= CS_PIN;												// Pull CS high to deselect LoRa module
+  ca:	1d 83       	std	Y+5, r17	; 0x05
+	return val;
+}
+  cc:	df 91       	pop	r29
+  ce:	cf 91       	pop	r28
+  d0:	1f 91       	pop	r17
+  d2:	08 95       	ret
+
+000000d4 <SX1278_reset>:
+
+// --- SX1278 Hardware Reset ---
+void SX1278_reset(void)
+{
+	PORTA.DIRSET					= RESET_PIN;											// Set RESET_PIN as output
+  d4:	e0 e0       	ldi	r30, 0x00	; 0
+  d6:	f4 e0       	ldi	r31, 0x04	; 4
+  d8:	80 e2       	ldi	r24, 0x20	; 32
+  da:	81 83       	std	Z+1, r24	; 0x01
+	PORTA.OUTCLR					= RESET_PIN;											// Pull RESET_PIN LOW to hold LoRa in reset
+  dc:	86 83       	std	Z+6, r24	; 0x06
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+  de:	2a e6       	ldi	r18, 0x6A	; 106
+  e0:	34 e0       	ldi	r19, 0x04	; 4
+  e2:	91 e0       	ldi	r25, 0x01	; 1
+  e4:	21 50       	subi	r18, 0x01	; 1
+  e6:	30 40       	sbci	r19, 0x00	; 0
+  e8:	90 40       	sbci	r25, 0x00	; 0
+  ea:	e1 f7       	brne	.-8      	; 0xe4 <SX1278_reset+0x10>
+  ec:	00 c0       	rjmp	.+0      	; 0xee <SX1278_reset+0x1a>
+	_delay_ms(100);																			// Increased delay for reliability (was 20ms)
+	PORTA.OUTSET					= RESET_PIN;											// Pull RESET_PIN HIGH to release LoRa from reset
+  ee:	85 83       	std	Z+5, r24	; 0x05
+  f0:	2a e6       	ldi	r18, 0x6A	; 106
+  f2:	34 e0       	ldi	r19, 0x04	; 4
+  f4:	81 e0       	ldi	r24, 0x01	; 1
+  f6:	21 50       	subi	r18, 0x01	; 1
+  f8:	30 40       	sbci	r19, 0x00	; 0
+  fa:	80 40       	sbci	r24, 0x00	; 0
+  fc:	e1 f7       	brne	.-8      	; 0xf6 <SX1278_reset+0x22>
+  fe:	00 c0       	rjmp	.+0      	; 0x100 <SX1278_reset+0x2c>
+ 100:	08 95       	ret
+
+00000102 <SX1278_init>:
+}
+
+// --- SX1278 Module Initialization ---
+void SX1278_init(void)
+{
+	SX1278_write(0x01, 0x80);																// RegOpMode: Set to LoRa mode and Sleep state
+ 102:	60 e8       	ldi	r22, 0x80	; 128
+ 104:	81 e0       	ldi	r24, 0x01	; 1
+ 106:	c3 df       	rcall	.-122    	; 0x8e <SX1278_write>
+ 108:	8d e8       	ldi	r24, 0x8D	; 141
+ 10a:	90 e2       	ldi	r25, 0x20	; 32
+ 10c:	01 97       	sbiw	r24, 0x01	; 1
+ 10e:	f1 f7       	brne	.-4      	; 0x10c <SX1278_init+0xa>
+ 110:	00 00       	nop
+	_delay_ms(10);
+	SX1278_write(0x01, 0x81);																// RegOpMode: Set to LoRa mode and Standby state
+ 112:	61 e8       	ldi	r22, 0x81	; 129
+ 114:	81 e0       	ldi	r24, 0x01	; 1
+ 116:	bb df       	rcall	.-138    	; 0x8e <SX1278_write>
+	SX1278_write(0x0E, 0x00);																// RegFifoTxBaseAddr: Set FIFO TX base address to 0
+ 118:	60 e0       	ldi	r22, 0x00	; 0
+ 11a:	8e e0       	ldi	r24, 0x0E	; 14
+ 11c:	b8 df       	rcall	.-144    	; 0x8e <SX1278_write>
+	SX1278_write(0x0F, 0x00);																// RegFifoRxBaseAddr: Set FIFO RX base address to 0
+ 11e:	60 e0       	ldi	r22, 0x00	; 0
+ 120:	8f e0       	ldi	r24, 0x0F	; 15
+ 122:	b5 df       	rcall	.-150    	; 0x8e <SX1278_write>
+
+	// Frequency: 434 MHz
+	// FRF = Freq * 2^19 / F_XTAL (where F_XTAL is 32MHz for SX1278)
+	// 434,000,000 * 524288 / 32,000,000 = 7119872 (0x6C8000)
+	SX1278_write(0x06, 0x6C);																// RegFrfMsb (MSB of frequency)
+ 124:	6c e6       	ldi	r22, 0x6C	; 108
+ 126:	86 e0       	ldi	r24, 0x06	; 6
+ 128:	b2 df       	rcall	.-156    	; 0x8e <SX1278_write>
+	SX1278_write(0x07, 0x80);																// RegFrfMid (MID byte of frequency)
+ 12a:	60 e8       	ldi	r22, 0x80	; 128
+ 12c:	87 e0       	ldi	r24, 0x07	; 7
+ 12e:	af df       	rcall	.-162    	; 0x8e <SX1278_write>
+	SX1278_write(0x08, 0x00);																// RegFrfLsb (LSB of frequency)
+ 130:	60 e0       	ldi	r22, 0x00	; 0
+ 132:	88 e0       	ldi	r24, 0x08	; 8
+ 134:	ac df       	rcall	.-168    	; 0x8e <SX1278_write>
+
+	SX1278_write(0x1D, 0x72);																// RegModemConfig1: BW = 125kHz, CR = 4/5 (MUST match TX)
+ 136:	62 e7       	ldi	r22, 0x72	; 114
+ 138:	8d e1       	ldi	r24, 0x1D	; 29
+ 13a:	a9 df       	rcall	.-174    	; 0x8e <SX1278_write>
+	SX1278_write(0x1E, 0x74);																// RegModemConfig2: SF7, CRC ON (MUST match TX)
+ 13c:	64 e7       	ldi	r22, 0x74	; 116
+ 13e:	8e e1       	ldi	r24, 0x1E	; 30
+ 140:	a6 df       	rcall	.-180    	; 0x8e <SX1278_write>
+	SX1278_write(0x09, 0xFF);																// RegPaConfig: Max Power (should match TX power settings)
+ 142:	6f ef       	ldi	r22, 0xFF	; 255
+ 144:	89 e0       	ldi	r24, 0x09	; 9
+ 146:	a3 df       	rcall	.-186    	; 0x8e <SX1278_write>
+	// For true +20dBm, uncomment this if TX also uses it:
+	// SX1278_write(0x5A, 0x87);															// RegPaDac: Enable +20dBm output (PA_BOOST)
+
+	SX1278_write(0x0D, 0x00);																// RegFifoAddrPtr: Set FIFO pointer to 0 for RX
+ 148:	60 e0       	ldi	r22, 0x00	; 0
+ 14a:	8d e0       	ldi	r24, 0x0D	; 13
+ 14c:	a0 df       	rcall	.-192    	; 0x8e <SX1278_write>
+	SX1278_write(0x01, 0x85);																// RegOpMode: Set to RX Continuous mode
+ 14e:	65 e8       	ldi	r22, 0x85	; 133
+ 150:	81 e0       	ldi	r24, 0x01	; 1
+ 152:	9d df       	rcall	.-198    	; 0x8e <SX1278_write>
+ 154:	08 95       	ret
+
+00000156 <SX1278_waitForValidPacket>:
+}
+
+// --- SX1278 Wait for Valid Packet (MODIFIED FOR 2-BYTE PAYLOAD) ---
+void SX1278_waitForValidPacket(void)
+{
+ 156:	df 92       	push	r13
+ 158:	ef 92       	push	r14
+ 15a:	ff 92       	push	r15
+ 15c:	0f 93       	push	r16
+ 15e:	1f 93       	push	r17
+ 160:	cf 93       	push	r28
+ 162:	df 93       	push	r29
+ 164:	00 d0       	rcall	.+0      	; 0x166 <SX1278_waitForValidPacket+0x10>
+ 166:	cd b7       	in	r28, 0x3d	; 61
+ 168:	de b7       	in	r29, 0x3e	; 62
+	// Define the expected payload for validation
+	const uint8_t EXPECTED_PAYLOAD_LEN = 2;
+	const uint8_t EXPECTED_BYTE1 = readBack;
+ 16a:	d0 90 04 3e 	lds	r13, 0x3E04	; 0x803e04 <readBack>
+
+	uint8_t received_payload[EXPECTED_PAYLOAD_LEN];											// Buffer to store received bytes
+	uint8_t packet_len = 0;																	// Actual length of the received packet
+
+	// Read interrupt flags
+	uint8_t irq_flags = SX1278_read(0x12);													// RegIrqFlags
+ 16e:	82 e1       	ldi	r24, 0x12	; 18
+ 170:	a1 df       	rcall	.-190    	; 0xb4 <SX1278_read>
+
+	// Check for RxDone interrupt (bit 6 of RegIrqFlags)
+	if (irq_flags & 0x40)																	// RxDone flag (0x40)
+ 172:	86 ff       	sbrs	r24, 6
+ 174:	62 c1       	rjmp	.+708    	; 0x43a <__LOCK_REGION_LENGTH__+0x3a>
+	{		
+		// Check for CRC error (bit 5 of RegIrqFlags)
+		if (!(irq_flags & 0x20))															// No CRC error (0x20 is RxCrcError flag)
+ 176:	85 fd       	sbrc	r24, 5
+ 178:	5d c1       	rjmp	.+698    	; 0x434 <__LOCK_REGION_LENGTH__+0x34>
+		{
+			packet_len = SX1278_read(0x13);													// Get the length of the received packet (RegRxNbBytes)
+ 17a:	83 e1       	ldi	r24, 0x13	; 19
+ 17c:	9b df       	rcall	.-202    	; 0xb4 <SX1278_read>
+ 17e:	08 2f       	mov	r16, r24
+
+			// Get the current FIFO address pointer
+			// This is the address of the first byte of the received packet
+			uint8_t rx_fifo_start_addr = SX1278_read(0x10);									// RegFifoRxCurrentAddr
+ 180:	80 e1       	ldi	r24, 0x10	; 16
+ 182:	98 df       	rcall	.-208    	; 0xb4 <SX1278_read>
+
+			// Set the FIFO address pointer to the start of the received packet
+			SX1278_write(0x0D, rx_fifo_start_addr);											// RegFifoAddrPtr
+ 184:	68 2f       	mov	r22, r24
+ 186:	8d e0       	ldi	r24, 0x0D	; 13
+ 188:	82 df       	rcall	.-252    	; 0x8e <SX1278_write>
+
+			// Read the received bytes from FIFO
+			// Ensure we don't read more than our buffer size or expected length
+ 			if (packet_len > EXPECTED_PAYLOAD_LEN)											 // Cap at expected length if it's longer
+ 18a:	03 30       	cpi	r16, 0x03	; 3
+ 18c:	08 f0       	brcs	.+2      	; 0x190 <SX1278_waitForValidPacket+0x3a>
+ 			{
+ 				packet_len = EXPECTED_PAYLOAD_LEN;
+ 18e:	02 e0       	ldi	r16, 0x02	; 2
+ 			}
+ 			if (packet_len > sizeof(received_payload))										// Also cap at buffer size
+ 190:	03 30       	cpi	r16, 0x03	; 3
+ 192:	08 f0       	brcs	.+2      	; 0x196 <SX1278_waitForValidPacket+0x40>
+ 			{
+ 				packet_len = sizeof(received_payload);
+ 194:	02 e0       	ldi	r16, 0x02	; 2
+ 			}
+			for (uint8_t i = 0; i < packet_len; i++)
+ 196:	10 e0       	ldi	r17, 0x00	; 0
+ 198:	0c c0       	rjmp	.+24     	; 0x1b2 <SX1278_waitForValidPacket+0x5c>
+			{
+				received_payload[i] = SX1278_read(0x00);									// Read byte from FIFO (address 0x00)
+ 19a:	e1 2e       	mov	r14, r17
+ 19c:	f1 2c       	mov	r15, r1
+ 19e:	80 e0       	ldi	r24, 0x00	; 0
+ 1a0:	89 df       	rcall	.-238    	; 0xb4 <SX1278_read>
+ 1a2:	e1 e0       	ldi	r30, 0x01	; 1
+ 1a4:	f0 e0       	ldi	r31, 0x00	; 0
+ 1a6:	ec 0f       	add	r30, r28
+ 1a8:	fd 1f       	adc	r31, r29
+ 1aa:	ee 0d       	add	r30, r14
+ 1ac:	ff 1d       	adc	r31, r15
+ 1ae:	80 83       	st	Z, r24
+ 			}
+ 			if (packet_len > sizeof(received_payload))										// Also cap at buffer size
+ 			{
+ 				packet_len = sizeof(received_payload);
+ 			}
+			for (uint8_t i = 0; i < packet_len; i++)
+ 1b0:	1f 5f       	subi	r17, 0xFF	; 255
+ 1b2:	10 17       	cp	r17, r16
+ 1b4:	90 f3       	brcs	.-28     	; 0x19a <SX1278_waitForValidPacket+0x44>
+			{
+				received_payload[i] = SX1278_read(0x00);									// Read byte from FIFO (address 0x00)
+			}
+
+			// Validate the received payload
+			if(!(PORTB.IN & SWITCH_2_PIN))
+ 1b6:	80 91 28 04 	lds	r24, 0x0428	; 0x800428 <__RODATA_PM_OFFSET__+0x7f8428>
+ 1ba:	81 fd       	sbrc	r24, 1
+ 1bc:	73 c0       	rjmp	.+230    	; 0x2a4 <__DATA_REGION_LENGTH__+0xa4>
+			{
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X51) // Check all three bytes
+ 1be:	02 30       	cpi	r16, 0x02	; 2
+ 1c0:	d1 f4       	brne	.+52     	; 0x1f6 <SX1278_waitForValidPacket+0xa0>
+ 1c2:	89 81       	ldd	r24, Y+1	; 0x01
+ 1c4:	d8 12       	cpse	r13, r24
+ 1c6:	17 c0       	rjmp	.+46     	; 0x1f6 <SX1278_waitForValidPacket+0xa0>
+ 1c8:	8a 81       	ldd	r24, Y+2	; 0x02
+ 1ca:	81 35       	cpi	r24, 0x51	; 81
+ 1cc:	a1 f4       	brne	.+40     	; 0x1f6 <SX1278_waitForValidPacket+0xa0>
+				{
+				    PORTC.OUTSET					= RED_LED_PIN;
+ 1ce:	84 e0       	ldi	r24, 0x04	; 4
+ 1d0:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTB.OUTCLR					= RELAY_1_PIN;							// Turn ON
+ 1d4:	e0 e2       	ldi	r30, 0x20	; 32
+ 1d6:	f4 e0       	ldi	r31, 0x04	; 4
+ 1d8:	80 e1       	ldi	r24, 0x10	; 16
+ 1da:	86 83       	std	Z+6, r24	; 0x06
+ 1dc:	25 e1       	ldi	r18, 0x15	; 21
+ 1de:	36 e1       	ldi	r19, 0x16	; 22
+ 1e0:	45 e0       	ldi	r20, 0x05	; 5
+ 1e2:	21 50       	subi	r18, 0x01	; 1
+ 1e4:	30 40       	sbci	r19, 0x00	; 0
+ 1e6:	40 40       	sbci	r20, 0x00	; 0
+ 1e8:	e1 f7       	brne	.-8      	; 0x1e2 <SX1278_waitForValidPacket+0x8c>
+					_delay_ms(500);
+					PORTB.OUTSET					= RELAY_1_PIN;							// Turn OFF
+ 1ea:	85 83       	std	Z+5, r24	; 0x05
+ 1ec:	8a e1       	ldi	r24, 0x1A	; 26
+ 1ee:	91 e4       	ldi	r25, 0x41	; 65
+ 1f0:	01 97       	sbiw	r24, 0x01	; 1
+ 1f2:	f1 f7       	brne	.-4      	; 0x1f0 <SX1278_waitForValidPacket+0x9a>
+ 1f4:	00 c0       	rjmp	.+0      	; 0x1f6 <SX1278_waitForValidPacket+0xa0>
+					_delay_ms(20);
+				}
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X52) // Check all three bytes
+ 1f6:	02 30       	cpi	r16, 0x02	; 2
+ 1f8:	d1 f4       	brne	.+52     	; 0x22e <__DATA_REGION_LENGTH__+0x2e>
+ 1fa:	89 81       	ldd	r24, Y+1	; 0x01
+ 1fc:	d8 12       	cpse	r13, r24
+ 1fe:	17 c0       	rjmp	.+46     	; 0x22e <__DATA_REGION_LENGTH__+0x2e>
+ 200:	8a 81       	ldd	r24, Y+2	; 0x02
+ 202:	82 35       	cpi	r24, 0x52	; 82
+ 204:	a1 f4       	brne	.+40     	; 0x22e <__DATA_REGION_LENGTH__+0x2e>
+				{
+				    PORTC.OUTSET					= RED_LED_PIN;
+ 206:	84 e0       	ldi	r24, 0x04	; 4
+ 208:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTA.OUTCLR					= RELAY_2_PIN;							// Turn ON
+ 20c:	e0 e0       	ldi	r30, 0x00	; 0
+ 20e:	f4 e0       	ldi	r31, 0x04	; 4
+ 210:	80 e2       	ldi	r24, 0x20	; 32
+ 212:	86 83       	std	Z+6, r24	; 0x06
+ 214:	95 e1       	ldi	r25, 0x15	; 21
+ 216:	26 e1       	ldi	r18, 0x16	; 22
+ 218:	35 e0       	ldi	r19, 0x05	; 5
+ 21a:	91 50       	subi	r25, 0x01	; 1
+ 21c:	20 40       	sbci	r18, 0x00	; 0
+ 21e:	30 40       	sbci	r19, 0x00	; 0
+ 220:	e1 f7       	brne	.-8      	; 0x21a <__DATA_REGION_LENGTH__+0x1a>
+					_delay_ms(500);
+					PORTA.OUTSET					= RELAY_2_PIN;							// Turn OFF
+ 222:	85 83       	std	Z+5, r24	; 0x05
+ 224:	8a e1       	ldi	r24, 0x1A	; 26
+ 226:	91 e4       	ldi	r25, 0x41	; 65
+ 228:	01 97       	sbiw	r24, 0x01	; 1
+ 22a:	f1 f7       	brne	.-4      	; 0x228 <__DATA_REGION_LENGTH__+0x28>
+ 22c:	00 c0       	rjmp	.+0      	; 0x22e <__DATA_REGION_LENGTH__+0x2e>
+					_delay_ms(20);
+				}
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X53) // Check all three bytes
+ 22e:	02 30       	cpi	r16, 0x02	; 2
+ 230:	d1 f4       	brne	.+52     	; 0x266 <__DATA_REGION_LENGTH__+0x66>
+ 232:	89 81       	ldd	r24, Y+1	; 0x01
+ 234:	d8 12       	cpse	r13, r24
+ 236:	17 c0       	rjmp	.+46     	; 0x266 <__DATA_REGION_LENGTH__+0x66>
+ 238:	8a 81       	ldd	r24, Y+2	; 0x02
+ 23a:	83 35       	cpi	r24, 0x53	; 83
+ 23c:	a1 f4       	brne	.+40     	; 0x266 <__DATA_REGION_LENGTH__+0x66>
+				{
+					PORTC.OUTSET					= RED_LED_PIN;
+ 23e:	84 e0       	ldi	r24, 0x04	; 4
+ 240:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTA.OUTCLR					= RELAY_3_PIN;							// Turn ON
+ 244:	80 e4       	ldi	r24, 0x40	; 64
+ 246:	80 93 06 04 	sts	0x0406, r24	; 0x800406 <__RODATA_PM_OFFSET__+0x7f8406>
+ 24a:	95 e1       	ldi	r25, 0x15	; 21
+ 24c:	26 e1       	ldi	r18, 0x16	; 22
+ 24e:	35 e0       	ldi	r19, 0x05	; 5
+ 250:	91 50       	subi	r25, 0x01	; 1
+ 252:	20 40       	sbci	r18, 0x00	; 0
+ 254:	30 40       	sbci	r19, 0x00	; 0
+ 256:	e1 f7       	brne	.-8      	; 0x250 <__DATA_REGION_LENGTH__+0x50>
+					_delay_ms(500);
+					PORTB.OUTSET					= RELAY_3_PIN;							// Turn OFF
+ 258:	80 93 25 04 	sts	0x0425, r24	; 0x800425 <__RODATA_PM_OFFSET__+0x7f8425>
+ 25c:	8a e1       	ldi	r24, 0x1A	; 26
+ 25e:	91 e4       	ldi	r25, 0x41	; 65
+ 260:	01 97       	sbiw	r24, 0x01	; 1
+ 262:	f1 f7       	brne	.-4      	; 0x260 <__DATA_REGION_LENGTH__+0x60>
+ 264:	00 c0       	rjmp	.+0      	; 0x266 <__DATA_REGION_LENGTH__+0x66>
+					_delay_ms(20);
+				}
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X54) // Check all three bytes
+ 266:	02 30       	cpi	r16, 0x02	; 2
+ 268:	09 f0       	breq	.+2      	; 0x26c <__DATA_REGION_LENGTH__+0x6c>
+ 26a:	da c0       	rjmp	.+436    	; 0x420 <__LOCK_REGION_LENGTH__+0x20>
+ 26c:	89 81       	ldd	r24, Y+1	; 0x01
+ 26e:	d8 12       	cpse	r13, r24
+ 270:	d7 c0       	rjmp	.+430    	; 0x420 <__LOCK_REGION_LENGTH__+0x20>
+ 272:	8a 81       	ldd	r24, Y+2	; 0x02
+ 274:	84 35       	cpi	r24, 0x54	; 84
+ 276:	09 f0       	breq	.+2      	; 0x27a <__DATA_REGION_LENGTH__+0x7a>
+ 278:	d3 c0       	rjmp	.+422    	; 0x420 <__LOCK_REGION_LENGTH__+0x20>
+				{
+					PORTC.OUTSET					= RED_LED_PIN;
+ 27a:	84 e0       	ldi	r24, 0x04	; 4
+ 27c:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTA.OUTCLR					= RELAY_4_PIN;							// Turn ON
+ 280:	e0 e0       	ldi	r30, 0x00	; 0
+ 282:	f4 e0       	ldi	r31, 0x04	; 4
+ 284:	80 e8       	ldi	r24, 0x80	; 128
+ 286:	86 83       	std	Z+6, r24	; 0x06
+ 288:	95 e1       	ldi	r25, 0x15	; 21
+ 28a:	26 e1       	ldi	r18, 0x16	; 22
+ 28c:	35 e0       	ldi	r19, 0x05	; 5
+ 28e:	91 50       	subi	r25, 0x01	; 1
+ 290:	20 40       	sbci	r18, 0x00	; 0
+ 292:	30 40       	sbci	r19, 0x00	; 0
+ 294:	e1 f7       	brne	.-8      	; 0x28e <__DATA_REGION_LENGTH__+0x8e>
+					_delay_ms(500);
+					PORTA.OUTSET					= RELAY_4_PIN;							// Turn OFF
+ 296:	85 83       	std	Z+5, r24	; 0x05
+ 298:	8a e1       	ldi	r24, 0x1A	; 26
+ 29a:	91 e4       	ldi	r25, 0x41	; 65
+ 29c:	01 97       	sbiw	r24, 0x01	; 1
+ 29e:	f1 f7       	brne	.-4      	; 0x29c <__DATA_REGION_LENGTH__+0x9c>
+ 2a0:	00 c0       	rjmp	.+0      	; 0x2a2 <__DATA_REGION_LENGTH__+0xa2>
+ 2a2:	be c0       	rjmp	.+380    	; 0x420 <__LOCK_REGION_LENGTH__+0x20>
+					_delay_ms(20);
+				}
+			}
+			else
+			{
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X51) // Check all three bytes
+ 2a4:	02 30       	cpi	r16, 0x02	; 2
+ 2a6:	d1 f4       	brne	.+52     	; 0x2dc <__DATA_REGION_LENGTH__+0xdc>
+ 2a8:	89 81       	ldd	r24, Y+1	; 0x01
+ 2aa:	d8 12       	cpse	r13, r24
+ 2ac:	17 c0       	rjmp	.+46     	; 0x2dc <__DATA_REGION_LENGTH__+0xdc>
+ 2ae:	8a 81       	ldd	r24, Y+2	; 0x02
+ 2b0:	81 35       	cpi	r24, 0x51	; 81
+ 2b2:	a1 f4       	brne	.+40     	; 0x2dc <__DATA_REGION_LENGTH__+0xdc>
+				{
+					PORTC.OUTSET					= RED_LED_PIN;
+ 2b4:	84 e0       	ldi	r24, 0x04	; 4
+ 2b6:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTB.OUTCLR					= RELAY_1_PIN;							// Turn ON
+ 2ba:	e0 e2       	ldi	r30, 0x20	; 32
+ 2bc:	f4 e0       	ldi	r31, 0x04	; 4
+ 2be:	80 e1       	ldi	r24, 0x10	; 16
+ 2c0:	86 83       	std	Z+6, r24	; 0x06
+ 2c2:	95 e1       	ldi	r25, 0x15	; 21
+ 2c4:	26 e1       	ldi	r18, 0x16	; 22
+ 2c6:	35 e0       	ldi	r19, 0x05	; 5
+ 2c8:	91 50       	subi	r25, 0x01	; 1
+ 2ca:	20 40       	sbci	r18, 0x00	; 0
+ 2cc:	30 40       	sbci	r19, 0x00	; 0
+ 2ce:	e1 f7       	brne	.-8      	; 0x2c8 <__DATA_REGION_LENGTH__+0xc8>
+					_delay_ms(500);
+					PORTB.OUTSET					= RELAY_1_PIN;							// Turn OFF
+ 2d0:	85 83       	std	Z+5, r24	; 0x05
+ 2d2:	8a e1       	ldi	r24, 0x1A	; 26
+ 2d4:	91 e4       	ldi	r25, 0x41	; 65
+ 2d6:	01 97       	sbiw	r24, 0x01	; 1
+ 2d8:	f1 f7       	brne	.-4      	; 0x2d6 <__DATA_REGION_LENGTH__+0xd6>
+ 2da:	00 c0       	rjmp	.+0      	; 0x2dc <__DATA_REGION_LENGTH__+0xdc>
+					_delay_ms(20);
+				}
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X52) // Check all three bytes
+ 2dc:	02 30       	cpi	r16, 0x02	; 2
+ 2de:	d1 f4       	brne	.+52     	; 0x314 <__DATA_REGION_LENGTH__+0x114>
+ 2e0:	89 81       	ldd	r24, Y+1	; 0x01
+ 2e2:	d8 12       	cpse	r13, r24
+ 2e4:	17 c0       	rjmp	.+46     	; 0x314 <__DATA_REGION_LENGTH__+0x114>
+ 2e6:	8a 81       	ldd	r24, Y+2	; 0x02
+ 2e8:	82 35       	cpi	r24, 0x52	; 82
+ 2ea:	a1 f4       	brne	.+40     	; 0x314 <__DATA_REGION_LENGTH__+0x114>
+				{
+					PORTC.OUTSET					= RED_LED_PIN;
+ 2ec:	84 e0       	ldi	r24, 0x04	; 4
+ 2ee:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTA.OUTCLR					= RELAY_2_PIN;							// Turn ON
+ 2f2:	e0 e0       	ldi	r30, 0x00	; 0
+ 2f4:	f4 e0       	ldi	r31, 0x04	; 4
+ 2f6:	80 e2       	ldi	r24, 0x20	; 32
+ 2f8:	86 83       	std	Z+6, r24	; 0x06
+ 2fa:	95 e1       	ldi	r25, 0x15	; 21
+ 2fc:	26 e1       	ldi	r18, 0x16	; 22
+ 2fe:	35 e0       	ldi	r19, 0x05	; 5
+ 300:	91 50       	subi	r25, 0x01	; 1
+ 302:	20 40       	sbci	r18, 0x00	; 0
+ 304:	30 40       	sbci	r19, 0x00	; 0
+ 306:	e1 f7       	brne	.-8      	; 0x300 <__DATA_REGION_LENGTH__+0x100>
+					_delay_ms(500);
+					PORTA.OUTSET					= RELAY_2_PIN;							// Turn OFF
+ 308:	85 83       	std	Z+5, r24	; 0x05
+ 30a:	8a e1       	ldi	r24, 0x1A	; 26
+ 30c:	91 e4       	ldi	r25, 0x41	; 65
+ 30e:	01 97       	sbiw	r24, 0x01	; 1
+ 310:	f1 f7       	brne	.-4      	; 0x30e <__DATA_REGION_LENGTH__+0x10e>
+ 312:	00 c0       	rjmp	.+0      	; 0x314 <__DATA_REGION_LENGTH__+0x114>
+					_delay_ms(20);
+				}
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X53) // Check all three bytes
+ 314:	02 30       	cpi	r16, 0x02	; 2
+ 316:	11 f5       	brne	.+68     	; 0x35c <__DATA_REGION_LENGTH__+0x15c>
+ 318:	89 81       	ldd	r24, Y+1	; 0x01
+ 31a:	d8 12       	cpse	r13, r24
+ 31c:	1f c0       	rjmp	.+62     	; 0x35c <__DATA_REGION_LENGTH__+0x15c>
+ 31e:	8a 81       	ldd	r24, Y+2	; 0x02
+ 320:	83 35       	cpi	r24, 0x53	; 83
+ 322:	e1 f4       	brne	.+56     	; 0x35c <__DATA_REGION_LENGTH__+0x15c>
+				{
+					PORTC.OUTSET					= RED_LED_PIN;
+ 324:	84 e0       	ldi	r24, 0x04	; 4
+ 326:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTB.OUTCLR					= RELAY_1_PIN;							// Turn ON
+ 32a:	a0 e2       	ldi	r26, 0x20	; 32
+ 32c:	b4 e0       	ldi	r27, 0x04	; 4
+ 32e:	90 e1       	ldi	r25, 0x10	; 16
+ 330:	16 96       	adiw	r26, 0x06	; 6
+ 332:	9c 93       	st	X, r25
+ 334:	16 97       	sbiw	r26, 0x06	; 6
+					PORTA.OUTCLR					= RELAY_3_PIN;							// Turn ON
+ 336:	e0 e0       	ldi	r30, 0x00	; 0
+ 338:	f4 e0       	ldi	r31, 0x04	; 4
+ 33a:	80 e4       	ldi	r24, 0x40	; 64
+ 33c:	86 83       	std	Z+6, r24	; 0x06
+ 33e:	25 e1       	ldi	r18, 0x15	; 21
+ 340:	36 e1       	ldi	r19, 0x16	; 22
+ 342:	45 e0       	ldi	r20, 0x05	; 5
+ 344:	21 50       	subi	r18, 0x01	; 1
+ 346:	30 40       	sbci	r19, 0x00	; 0
+ 348:	40 40       	sbci	r20, 0x00	; 0
+ 34a:	e1 f7       	brne	.-8      	; 0x344 <__DATA_REGION_LENGTH__+0x144>
+					_delay_ms(500);
+					PORTB.OUTSET					= RELAY_1_PIN;							// Turn OFF
+ 34c:	15 96       	adiw	r26, 0x05	; 5
+ 34e:	9c 93       	st	X, r25
+					PORTA.OUTSET					= RELAY_3_PIN;							// Turn OFF
+ 350:	85 83       	std	Z+5, r24	; 0x05
+ 352:	8a e1       	ldi	r24, 0x1A	; 26
+ 354:	91 e4       	ldi	r25, 0x41	; 65
+ 356:	01 97       	sbiw	r24, 0x01	; 1
+ 358:	f1 f7       	brne	.-4      	; 0x356 <__DATA_REGION_LENGTH__+0x156>
+ 35a:	00 c0       	rjmp	.+0      	; 0x35c <__DATA_REGION_LENGTH__+0x15c>
+					_delay_ms(20);
+				}
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X54) // Check all three bytes
+ 35c:	02 30       	cpi	r16, 0x02	; 2
+ 35e:	e9 f4       	brne	.+58     	; 0x39a <__DATA_REGION_LENGTH__+0x19a>
+ 360:	89 81       	ldd	r24, Y+1	; 0x01
+ 362:	d8 12       	cpse	r13, r24
+ 364:	1a c0       	rjmp	.+52     	; 0x39a <__DATA_REGION_LENGTH__+0x19a>
+ 366:	8a 81       	ldd	r24, Y+2	; 0x02
+ 368:	84 35       	cpi	r24, 0x54	; 84
+ 36a:	b9 f4       	brne	.+46     	; 0x39a <__DATA_REGION_LENGTH__+0x19a>
+				{
+					PORTC.OUTSET					= RED_LED_PIN;
+ 36c:	84 e0       	ldi	r24, 0x04	; 4
+ 36e:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTA.OUTCLR					= RELAY_2_PIN;							// Turn ON
+ 372:	e0 e0       	ldi	r30, 0x00	; 0
+ 374:	f4 e0       	ldi	r31, 0x04	; 4
+ 376:	90 e2       	ldi	r25, 0x20	; 32
+ 378:	96 83       	std	Z+6, r25	; 0x06
+					PORTA.OUTCLR					= RELAY_3_PIN;							// Turn ON
+ 37a:	80 e4       	ldi	r24, 0x40	; 64
+ 37c:	86 83       	std	Z+6, r24	; 0x06
+ 37e:	25 e1       	ldi	r18, 0x15	; 21
+ 380:	36 e1       	ldi	r19, 0x16	; 22
+ 382:	45 e0       	ldi	r20, 0x05	; 5
+ 384:	21 50       	subi	r18, 0x01	; 1
+ 386:	30 40       	sbci	r19, 0x00	; 0
+ 388:	40 40       	sbci	r20, 0x00	; 0
+ 38a:	e1 f7       	brne	.-8      	; 0x384 <__DATA_REGION_LENGTH__+0x184>
+					_delay_ms(500);
+					PORTA.OUTSET					= RELAY_2_PIN;							// Turn OFF
+ 38c:	95 83       	std	Z+5, r25	; 0x05
+					PORTA.OUTSET					= RELAY_3_PIN;							// Turn OFF
+ 38e:	85 83       	std	Z+5, r24	; 0x05
+ 390:	8a e1       	ldi	r24, 0x1A	; 26
+ 392:	91 e4       	ldi	r25, 0x41	; 65
+ 394:	01 97       	sbiw	r24, 0x01	; 1
+ 396:	f1 f7       	brne	.-4      	; 0x394 <__DATA_REGION_LENGTH__+0x194>
+ 398:	00 c0       	rjmp	.+0      	; 0x39a <__DATA_REGION_LENGTH__+0x19a>
+					_delay_ms(20);
+				}
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X55) // Check all three bytes
+ 39a:	02 30       	cpi	r16, 0x02	; 2
+ 39c:	11 f5       	brne	.+68     	; 0x3e2 <__DATA_REGION_LENGTH__+0x1e2>
+ 39e:	89 81       	ldd	r24, Y+1	; 0x01
+ 3a0:	d8 12       	cpse	r13, r24
+ 3a2:	1f c0       	rjmp	.+62     	; 0x3e2 <__DATA_REGION_LENGTH__+0x1e2>
+ 3a4:	8a 81       	ldd	r24, Y+2	; 0x02
+ 3a6:	85 35       	cpi	r24, 0x55	; 85
+ 3a8:	e1 f4       	brne	.+56     	; 0x3e2 <__DATA_REGION_LENGTH__+0x1e2>
+				{
+					PORTC.OUTSET					= RED_LED_PIN;
+ 3aa:	84 e0       	ldi	r24, 0x04	; 4
+ 3ac:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTB.OUTCLR					= RELAY_1_PIN;							// Turn ON
+ 3b0:	a0 e2       	ldi	r26, 0x20	; 32
+ 3b2:	b4 e0       	ldi	r27, 0x04	; 4
+ 3b4:	90 e1       	ldi	r25, 0x10	; 16
+ 3b6:	16 96       	adiw	r26, 0x06	; 6
+ 3b8:	9c 93       	st	X, r25
+ 3ba:	16 97       	sbiw	r26, 0x06	; 6
+					PORTA.OUTCLR					= RELAY_4_PIN;							// Turn ON
+ 3bc:	e0 e0       	ldi	r30, 0x00	; 0
+ 3be:	f4 e0       	ldi	r31, 0x04	; 4
+ 3c0:	80 e8       	ldi	r24, 0x80	; 128
+ 3c2:	86 83       	std	Z+6, r24	; 0x06
+ 3c4:	25 e1       	ldi	r18, 0x15	; 21
+ 3c6:	36 e1       	ldi	r19, 0x16	; 22
+ 3c8:	45 e0       	ldi	r20, 0x05	; 5
+ 3ca:	21 50       	subi	r18, 0x01	; 1
+ 3cc:	30 40       	sbci	r19, 0x00	; 0
+ 3ce:	40 40       	sbci	r20, 0x00	; 0
+ 3d0:	e1 f7       	brne	.-8      	; 0x3ca <__DATA_REGION_LENGTH__+0x1ca>
+					_delay_ms(500);
+					PORTB.OUTSET					= RELAY_1_PIN;							// Turn OFF
+ 3d2:	15 96       	adiw	r26, 0x05	; 5
+ 3d4:	9c 93       	st	X, r25
+					PORTA.OUTSET					= RELAY_4_PIN;							// Turn OFF			
+ 3d6:	85 83       	std	Z+5, r24	; 0x05
+ 3d8:	8a e1       	ldi	r24, 0x1A	; 26
+ 3da:	91 e4       	ldi	r25, 0x41	; 65
+ 3dc:	01 97       	sbiw	r24, 0x01	; 1
+ 3de:	f1 f7       	brne	.-4      	; 0x3dc <__DATA_REGION_LENGTH__+0x1dc>
+ 3e0:	00 c0       	rjmp	.+0      	; 0x3e2 <__DATA_REGION_LENGTH__+0x1e2>
+					_delay_ms(20);
+				}
+				if (packet_len == EXPECTED_PAYLOAD_LEN && received_payload[0] == EXPECTED_BYTE1 && received_payload[1] == 0X56) // Check all three bytes
+ 3e2:	02 30       	cpi	r16, 0x02	; 2
+ 3e4:	e9 f4       	brne	.+58     	; 0x420 <__LOCK_REGION_LENGTH__+0x20>
+ 3e6:	89 81       	ldd	r24, Y+1	; 0x01
+ 3e8:	d8 12       	cpse	r13, r24
+ 3ea:	1a c0       	rjmp	.+52     	; 0x420 <__LOCK_REGION_LENGTH__+0x20>
+ 3ec:	8a 81       	ldd	r24, Y+2	; 0x02
+ 3ee:	86 35       	cpi	r24, 0x56	; 86
+ 3f0:	b9 f4       	brne	.+46     	; 0x420 <__LOCK_REGION_LENGTH__+0x20>
+				{
+					PORTC.OUTSET					= RED_LED_PIN;
+ 3f2:	84 e0       	ldi	r24, 0x04	; 4
+ 3f4:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+
+					PORTA.OUTCLR					= RELAY_2_PIN;							// Turn ON
+ 3f8:	e0 e0       	ldi	r30, 0x00	; 0
+ 3fa:	f4 e0       	ldi	r31, 0x04	; 4
+ 3fc:	90 e2       	ldi	r25, 0x20	; 32
+ 3fe:	96 83       	std	Z+6, r25	; 0x06
+					PORTA.OUTCLR					= RELAY_4_PIN;							// Turn ON
+ 400:	80 e8       	ldi	r24, 0x80	; 128
+ 402:	86 83       	std	Z+6, r24	; 0x06
+ 404:	25 e1       	ldi	r18, 0x15	; 21
+ 406:	36 e1       	ldi	r19, 0x16	; 22
+ 408:	45 e0       	ldi	r20, 0x05	; 5
+ 40a:	21 50       	subi	r18, 0x01	; 1
+ 40c:	30 40       	sbci	r19, 0x00	; 0
+ 40e:	40 40       	sbci	r20, 0x00	; 0
+ 410:	e1 f7       	brne	.-8      	; 0x40a <__LOCK_REGION_LENGTH__+0xa>
+					_delay_ms(500);
+					PORTA.OUTSET					= RELAY_2_PIN;							// Turn OFF
+ 412:	95 83       	std	Z+5, r25	; 0x05
+					PORTA.OUTSET					= RELAY_4_PIN;							// Turn OFF
+ 414:	85 83       	std	Z+5, r24	; 0x05
+ 416:	8a e1       	ldi	r24, 0x1A	; 26
+ 418:	91 e4       	ldi	r25, 0x41	; 65
+ 41a:	01 97       	sbiw	r24, 0x01	; 1
+ 41c:	f1 f7       	brne	.-4      	; 0x41a <__LOCK_REGION_LENGTH__+0x1a>
+ 41e:	00 c0       	rjmp	.+0      	; 0x420 <__LOCK_REGION_LENGTH__+0x20>
+					_delay_ms(20);
+				}
+			}
+			PORTA.OUTSET							= RELAY_1_PIN;							// Turn OFF
+ 420:	e0 e0       	ldi	r30, 0x00	; 0
+ 422:	f4 e0       	ldi	r31, 0x04	; 4
+ 424:	80 e1       	ldi	r24, 0x10	; 16
+ 426:	85 83       	std	Z+5, r24	; 0x05
+			PORTA.OUTSET							= RELAY_2_PIN;							// Turn OFF
+ 428:	80 e2       	ldi	r24, 0x20	; 32
+ 42a:	85 83       	std	Z+5, r24	; 0x05
+			PORTA.OUTSET							= RELAY_3_PIN;							// Turn OFF
+ 42c:	80 e4       	ldi	r24, 0x40	; 64
+ 42e:	85 83       	std	Z+5, r24	; 0x05
+			PORTA.OUTSET							= RELAY_4_PIN;							// Turn OFF
+ 430:	80 e8       	ldi	r24, 0x80	; 128
+ 432:	85 83       	std	Z+5, r24	; 0x05
+		}
+
+		SX1278_write(0x12, 0xFF);															// Clear all interrupt flags by writing 1 to them (Clear IRQ flags (RxDone, RxCrcError, etc.))
+ 434:	6f ef       	ldi	r22, 0xFF	; 255
+ 436:	82 e1       	ldi	r24, 0x12	; 18
+ 438:	2a de       	rcall	.-940    	; 0x8e <SX1278_write>
+	}
+	// After processing, ensure module is back in RX Continuous mode
+	// This is important because reading from FIFO or clearing IRQs might
+	// momentarily take it out of continuous mode, or you might have
+	// missed a packet while processing.
+	SX1278_write(0x01, 0x85);																// Resume RX Continuous
+ 43a:	65 e8       	ldi	r22, 0x85	; 133
+ 43c:	81 e0       	ldi	r24, 0x01	; 1
+ 43e:	27 de       	rcall	.-946    	; 0x8e <SX1278_write>
+
+	PORTC.OUTCLR								= RED_LED_PIN;
+ 440:	84 e0       	ldi	r24, 0x04	; 4
+ 442:	80 93 46 04 	sts	0x0446, r24	; 0x800446 <__RODATA_PM_OFFSET__+0x7f8446>
+}
+ 446:	0f 90       	pop	r0
+ 448:	0f 90       	pop	r0
+ 44a:	df 91       	pop	r29
+ 44c:	cf 91       	pop	r28
+ 44e:	1f 91       	pop	r17
+ 450:	0f 91       	pop	r16
+ 452:	ff 90       	pop	r15
+ 454:	ef 90       	pop	r14
+ 456:	df 90       	pop	r13
+ 458:	08 95       	ret
+
+0000045a <SX1278_waitForAdress>:
+
+void SX1278_waitForAdress(void)
+{
+ 45a:	ef 92       	push	r14
+ 45c:	ff 92       	push	r15
+ 45e:	0f 93       	push	r16
+ 460:	1f 93       	push	r17
+ 462:	cf 93       	push	r28
+ 464:	df 93       	push	r29
+ 466:	00 d0       	rcall	.+0      	; 0x468 <SX1278_waitForAdress+0xe>
+ 468:	cd b7       	in	r28, 0x3d	; 61
+ 46a:	de b7       	in	r29, 0x3e	; 62
+
+	uint8_t received_payload[EXPECTED_PAYLOAD_LEN];											// Buffer to store received bytes
+	uint8_t packet_len = 0;																	// Actual length of the received packet
+
+	// Read interrupt flags
+	uint8_t irq_flags = SX1278_read(0x12);													// RegIrqFlags
+ 46c:	82 e1       	ldi	r24, 0x12	; 18
+ 46e:	22 de       	rcall	.-956    	; 0xb4 <SX1278_read>
+
+	// Check for RxDone interrupt (bit 6 of RegIrqFlags)
+	if (irq_flags & 0x40)																	// RxDone flag (0x40)
+ 470:	86 ff       	sbrs	r24, 6
+ 472:	2b c0       	rjmp	.+86     	; 0x4ca <SX1278_waitForAdress+0x70>
+	{
+		// Check for CRC error (bit 5 of RegIrqFlags)
+		if (!(irq_flags & 0x20))															// No CRC error (0x20 is RxCrcError flag)
+ 474:	85 fd       	sbrc	r24, 5
+ 476:	26 c0       	rjmp	.+76     	; 0x4c4 <SX1278_waitForAdress+0x6a>
+		{
+			packet_len = SX1278_read(0x13);													// Get the length of the received packet (RegRxNbBytes)
+ 478:	83 e1       	ldi	r24, 0x13	; 19
+ 47a:	1c de       	rcall	.-968    	; 0xb4 <SX1278_read>
+ 47c:	08 2f       	mov	r16, r24
+
+			// Get the current FIFO address pointer
+			// This is the address of the first byte of the received packet
+			uint8_t rx_fifo_start_addr = SX1278_read(0x10);									// RegFifoRxCurrentAddr
+ 47e:	80 e1       	ldi	r24, 0x10	; 16
+ 480:	19 de       	rcall	.-974    	; 0xb4 <SX1278_read>
+
+			// Set the FIFO address pointer to the start of the received packet
+			SX1278_write(0x0D, rx_fifo_start_addr);											// RegFifoAddrPtr
+ 482:	68 2f       	mov	r22, r24
+ 484:	8d e0       	ldi	r24, 0x0D	; 13
+ 486:	03 de       	rcall	.-1018   	; 0x8e <SX1278_write>
+
+			// Read the received bytes from FIFO
+			// Ensure we don't read more than our buffer size or expected length
+			if (packet_len > EXPECTED_PAYLOAD_LEN)											 // Cap at expected length if it's longer
+ 488:	03 30       	cpi	r16, 0x03	; 3
+ 48a:	08 f0       	brcs	.+2      	; 0x48e <SX1278_waitForAdress+0x34>
+			{
+				packet_len = EXPECTED_PAYLOAD_LEN;
+ 48c:	02 e0       	ldi	r16, 0x02	; 2
+			}
+			if (packet_len > sizeof(received_payload))										// Also cap at buffer size
+ 48e:	03 30       	cpi	r16, 0x03	; 3
+ 490:	08 f0       	brcs	.+2      	; 0x494 <SX1278_waitForAdress+0x3a>
+			{
+				packet_len = sizeof(received_payload);
+ 492:	02 e0       	ldi	r16, 0x02	; 2
+			}
+
+			for (uint8_t i = 0; i < packet_len; i++)
+ 494:	10 e0       	ldi	r17, 0x00	; 0
+ 496:	0c c0       	rjmp	.+24     	; 0x4b0 <SX1278_waitForAdress+0x56>
+			{
+				received_payload[i] = SX1278_read(0x00);									// Read byte from FIFO (address 0x00)
+ 498:	e1 2e       	mov	r14, r17
+ 49a:	f1 2c       	mov	r15, r1
+ 49c:	80 e0       	ldi	r24, 0x00	; 0
+ 49e:	0a de       	rcall	.-1004   	; 0xb4 <SX1278_read>
+ 4a0:	e1 e0       	ldi	r30, 0x01	; 1
+ 4a2:	f0 e0       	ldi	r31, 0x00	; 0
+ 4a4:	ec 0f       	add	r30, r28
+ 4a6:	fd 1f       	adc	r31, r29
+ 4a8:	ee 0d       	add	r30, r14
+ 4aa:	ff 1d       	adc	r31, r15
+ 4ac:	80 83       	st	Z, r24
+			if (packet_len > sizeof(received_payload))										// Also cap at buffer size
+			{
+				packet_len = sizeof(received_payload);
+			}
+
+			for (uint8_t i = 0; i < packet_len; i++)
+ 4ae:	1f 5f       	subi	r17, 0xFF	; 255
+ 4b0:	10 17       	cp	r17, r16
+ 4b2:	90 f3       	brcs	.-28     	; 0x498 <SX1278_waitForAdress+0x3e>
+			{
+				received_payload[i] = SX1278_read(0x00);									// Read byte from FIFO (address 0x00)
+			}
+
+			// Validate the received payload
+			if (packet_len == EXPECTED_PAYLOAD_LEN)											// Check Payload length
+ 4b4:	02 30       	cpi	r16, 0x02	; 2
+ 4b6:	31 f4       	brne	.+12     	; 0x4c4 <SX1278_waitForAdress+0x6a>
+			{
+				readBack = received_payload[0];
+ 4b8:	89 81       	ldd	r24, Y+1	; 0x01
+ 4ba:	80 93 04 3e 	sts	0x3E04, r24	; 0x803e04 <readBack>
+				read_ok  = 1;
+ 4be:	81 e0       	ldi	r24, 0x01	; 1
+ 4c0:	80 93 00 3e 	sts	0x3E00, r24	; 0x803e00 <__DATA_REGION_ORIGIN__>
+			}
+		}
+
+		SX1278_write(0x12, 0xFF);															// Clear all interrupt flags by writing 1 to them (Clear IRQ flags (RxDone, RxCrcError, etc.))
+ 4c4:	6f ef       	ldi	r22, 0xFF	; 255
+ 4c6:	82 e1       	ldi	r24, 0x12	; 18
+ 4c8:	e2 dd       	rcall	.-1084   	; 0x8e <SX1278_write>
+	}
+	// After processing, ensure module is back in RX Continuous mode
+	// This is important because reading from FIFO or clearing IRQs might
+	// momentarily take it out of continuous mode, or you might have
+	// missed a packet while processing.
+	SX1278_write(0x01, 0x85);																// Resume RX Continuous
+ 4ca:	65 e8       	ldi	r22, 0x85	; 133
+ 4cc:	81 e0       	ldi	r24, 0x01	; 1
+ 4ce:	df dd       	rcall	.-1090   	; 0x8e <SX1278_write>
+}
+ 4d0:	0f 90       	pop	r0
+ 4d2:	0f 90       	pop	r0
+ 4d4:	df 91       	pop	r29
+ 4d6:	cf 91       	pop	r28
+ 4d8:	1f 91       	pop	r17
+ 4da:	0f 91       	pop	r16
+ 4dc:	ff 90       	pop	r15
+ 4de:	ef 90       	pop	r14
+ 4e0:	08 95       	ret
+
+000004e2 <main>:
+
+int main(void)
+{
+	PORTB.DIRSET					= RESET_PIN;											// Set LoRa control pins as outputs
+ 4e2:	e0 e2       	ldi	r30, 0x20	; 32
+ 4e4:	f4 e0       	ldi	r31, 0x04	; 4
+ 4e6:	80 e2       	ldi	r24, 0x20	; 32
+ 4e8:	81 83       	std	Z+1, r24	; 0x01
+	PORTC.DIRSET					= RED_LED_PIN;											// Set LED pins as outputs
+ 4ea:	c0 e4       	ldi	r28, 0x40	; 64
+ 4ec:	d4 e0       	ldi	r29, 0x04	; 4
+ 4ee:	24 e0       	ldi	r18, 0x04	; 4
+ 4f0:	29 83       	std	Y+1, r18	; 0x01
+
+	PORTB.DIRSET					= RELAY_1_PIN;											// Set RELAY_PIN pins as outputs
+ 4f2:	90 e1       	ldi	r25, 0x10	; 16
+ 4f4:	91 83       	std	Z+1, r25	; 0x01
+	PORTA.DIRSET					= RELAY_2_PIN | RELAY_3_PIN | RELAY_4_PIN;				// Set RELAY_PIN pins as outputs
+ 4f6:	a0 e0       	ldi	r26, 0x00	; 0
+ 4f8:	b4 e0       	ldi	r27, 0x04	; 4
+ 4fa:	30 ee       	ldi	r19, 0xE0	; 224
+ 4fc:	11 96       	adiw	r26, 0x01	; 1
+ 4fe:	3c 93       	st	X, r19
+ 500:	11 97       	sbiw	r26, 0x01	; 1
+
+	PORTC.PIN1CTRL					= PORT_PULLUPEN_bm;										// Enable internal pull-up for the switch
+ 502:	48 e0       	ldi	r20, 0x08	; 8
+ 504:	49 8b       	std	Y+17, r20	; 0x11
+	PORTC.DIRCLR					= SWITCH_1_PIN;											// Set SWITCH_PIN as input
+ 506:	32 e0       	ldi	r19, 0x02	; 2
+ 508:	3a 83       	std	Y+2, r19	; 0x02
+
+	PORTB.PIN1CTRL					= PORT_PULLUPEN_bm;										// Enable internal pull-up for the switch
+ 50a:	41 8b       	std	Z+17, r20	; 0x11
+	PORTB.DIRCLR					= SWITCH_2_PIN;											// Set SWITCH_PIN as input
+ 50c:	32 83       	std	Z+2, r19	; 0x02
+
+	PORTB.OUTSET					= RESET_PIN;											// RESET high initially
+ 50e:	85 83       	std	Z+5, r24	; 0x05
+	PORTC.OUTCLR					= RED_LED_PIN;											// LED off initially
+ 510:	2e 83       	std	Y+6, r18	; 0x06
+
+	PORTB.OUTSET					= RELAY_1_PIN;											// Turn LED ON
+ 512:	95 83       	std	Z+5, r25	; 0x05
+	PORTA.OUTSET					= RELAY_2_PIN;											// Turn LED ON
+ 514:	15 96       	adiw	r26, 0x05	; 5
+ 516:	8c 93       	st	X, r24
+ 518:	15 97       	sbiw	r26, 0x05	; 5
+	PORTA.OUTSET					= RELAY_3_PIN;											// Turn LED ON
+ 51a:	80 e4       	ldi	r24, 0x40	; 64
+ 51c:	15 96       	adiw	r26, 0x05	; 5
+ 51e:	8c 93       	st	X, r24
+ 520:	15 97       	sbiw	r26, 0x05	; 5
+	PORTA.OUTSET					= RELAY_4_PIN;											// Turn LED ON
+ 522:	80 e8       	ldi	r24, 0x80	; 128
+ 524:	15 96       	adiw	r26, 0x05	; 5
+ 526:	8c 93       	st	X, r24
+
+	SPI_init();
+ 528:	9b dd       	rcall	.-1226   	; 0x60 <SPI_init>
+	SX1278_reset();
+ 52a:	d4 dd       	rcall	.-1112   	; 0xd4 <SX1278_reset>
+	SX1278_init();
+ 52c:	ea dd       	rcall	.-1068   	; 0x102 <SX1278_init>
+
+	readBack = eeprom_read_byte(addr);														// Read back the stored value
+ 52e:	80 91 01 3e 	lds	r24, 0x3E01	; 0x803e01 <addr>
+ 532:	90 e0       	ldi	r25, 0x00	; 0
+ 534:	44 d0       	rcall	.+136    	; 0x5be <eeprom_read_byte>
+ 536:	80 93 04 3e 	sts	0x3E04, r24	; 0x803e04 <readBack>
+	if (readBack == 0xFF)
+ 53a:	8f 3f       	cpi	r24, 0xFF	; 255
+ 53c:	19 f4       	brne	.+6      	; 0x544 <main+0x62>
+	{
+		readBack =0x01;																		// check for and process received packets
+ 53e:	81 e0       	ldi	r24, 0x01	; 1
+ 540:	80 93 04 3e 	sts	0x3E04, r24	; 0x803e04 <readBack>
+	}
+
+	while (1)
+	{
+		SX1278_waitForValidPacket();														// Continuously check for and process received packets
+ 544:	08 de       	rcall	.-1008   	; 0x156 <SX1278_waitForValidPacket>
+ 546:	8d e8       	ldi	r24, 0x8D	; 141
+ 548:	90 e2       	ldi	r25, 0x20	; 32
+ 54a:	01 97       	sbiw	r24, 0x01	; 1
+ 54c:	f1 f7       	brne	.-4      	; 0x54a <main+0x68>
+ 54e:	00 00       	nop
+		_delay_ms(10);																		// Small delay to prevent busy-looping too intensely, though polling is inherent
+
+		if (!(PORTC.IN & SWITCH_1_PIN))
+ 550:	80 91 48 04 	lds	r24, 0x0448	; 0x800448 <__RODATA_PM_OFFSET__+0x7f8448>
+ 554:	81 fd       	sbrc	r24, 1
+ 556:	f6 cf       	rjmp	.-20     	; 0x544 <main+0x62>
+		{
+			PORTC.OUTSET= RED_LED_PIN;														// Turn Prog LED ON
+ 558:	84 e0       	ldi	r24, 0x04	; 4
+ 55a:	80 93 45 04 	sts	0x0445, r24	; 0x800445 <__RODATA_PM_OFFSET__+0x7f8445>
+			read_ok=0;
+ 55e:	10 92 00 3e 	sts	0x3E00, r1	; 0x803e00 <__DATA_REGION_ORIGIN__>
+			count_time=1000;																// 10 seconds address read time
+ 562:	88 ee       	ldi	r24, 0xE8	; 232
+ 564:	93 e0       	ldi	r25, 0x03	; 3
+ 566:	80 93 02 3e 	sts	0x3E02, r24	; 0x803e02 <count_time>
+ 56a:	90 93 03 3e 	sts	0x3E03, r25	; 0x803e03 <count_time+0x1>
+
+			while((count_time!=0)&&(read_ok==0))
+ 56e:	0f c0       	rjmp	.+30     	; 0x58e <main+0xac>
+			{
+				SX1278_waitForAdress();
+ 570:	74 df       	rcall	.-280    	; 0x45a <SX1278_waitForAdress>
+ 572:	8d e8       	ldi	r24, 0x8D	; 141
+ 574:	90 e2       	ldi	r25, 0x20	; 32
+ 576:	01 97       	sbiw	r24, 0x01	; 1
+ 578:	f1 f7       	brne	.-4      	; 0x576 <main+0x94>
+ 57a:	00 00       	nop
+				_delay_ms(10);
+				count_time--;
+ 57c:	80 91 02 3e 	lds	r24, 0x3E02	; 0x803e02 <count_time>
+ 580:	90 91 03 3e 	lds	r25, 0x3E03	; 0x803e03 <count_time+0x1>
+ 584:	01 97       	sbiw	r24, 0x01	; 1
+ 586:	80 93 02 3e 	sts	0x3E02, r24	; 0x803e02 <count_time>
+ 58a:	90 93 03 3e 	sts	0x3E03, r25	; 0x803e03 <count_time+0x1>
+		{
+			PORTC.OUTSET= RED_LED_PIN;														// Turn Prog LED ON
+			read_ok=0;
+			count_time=1000;																// 10 seconds address read time
+
+			while((count_time!=0)&&(read_ok==0))
+ 58e:	80 91 02 3e 	lds	r24, 0x3E02	; 0x803e02 <count_time>
+ 592:	90 91 03 3e 	lds	r25, 0x3E03	; 0x803e03 <count_time+0x1>
+ 596:	89 2b       	or	r24, r25
+ 598:	21 f0       	breq	.+8      	; 0x5a2 <main+0xc0>
+ 59a:	80 91 00 3e 	lds	r24, 0x3E00	; 0x803e00 <__DATA_REGION_ORIGIN__>
+ 59e:	88 23       	and	r24, r24
+ 5a0:	39 f3       	breq	.-50     	; 0x570 <main+0x8e>
+			{
+				SX1278_waitForAdress();
+				_delay_ms(10);
+				count_time--;
+			}
+			if (read_ok==1)
+ 5a2:	80 91 00 3e 	lds	r24, 0x3E00	; 0x803e00 <__DATA_REGION_ORIGIN__>
+ 5a6:	81 30       	cpi	r24, 0x01	; 1
+ 5a8:	31 f4       	brne	.+12     	; 0x5b6 <main+0xd4>
+			{
+				eeprom_write_byte(addr,readBack);											// WRITE EEPROM THE RECD ADDRESS
+ 5aa:	80 91 01 3e 	lds	r24, 0x3E01	; 0x803e01 <addr>
+ 5ae:	60 91 04 3e 	lds	r22, 0x3E04	; 0x803e04 <readBack>
+ 5b2:	90 e0       	ldi	r25, 0x00	; 0
+ 5b4:	0c d0       	rcall	.+24     	; 0x5ce <eeprom_write_byte>
+			}
+			PORTC.OUTCLR= RED_LED_PIN;														// Turn Prog LED OFF
+ 5b6:	84 e0       	ldi	r24, 0x04	; 4
+ 5b8:	80 93 46 04 	sts	0x0446, r24	; 0x800446 <__RODATA_PM_OFFSET__+0x7f8446>
+ 5bc:	c3 cf       	rjmp	.-122    	; 0x544 <main+0x62>
+
+000005be <eeprom_read_byte>:
+ 5be:	03 d0       	rcall	.+6      	; 0x5c6 <eeprom_mapen>
+ 5c0:	80 81       	ld	r24, Z
+ 5c2:	99 27       	eor	r25, r25
+ 5c4:	08 95       	ret
+
+000005c6 <eeprom_mapen>:
+ 5c6:	fc 01       	movw	r30, r24
+ 5c8:	e0 50       	subi	r30, 0x00	; 0
+ 5ca:	fc 4e       	sbci	r31, 0xEC	; 236
+ 5cc:	08 95       	ret
+
+000005ce <eeprom_write_byte>:
+ 5ce:	26 2f       	mov	r18, r22
+
+000005d0 <eeprom_write_r18>:
+ 5d0:	af 93       	push	r26
+ 5d2:	bf 93       	push	r27
+ 5d4:	e0 e0       	ldi	r30, 0x00	; 0
+ 5d6:	f0 e1       	ldi	r31, 0x10	; 16
+ 5d8:	32 81       	ldd	r19, Z+2	; 0x02
+ 5da:	31 fd       	sbrc	r19, 1
+ 5dc:	fd cf       	rjmp	.-6      	; 0x5d8 <eeprom_write_r18+0x8>
+ 5de:	dc 01       	movw	r26, r24
+ 5e0:	a0 50       	subi	r26, 0x00	; 0
+ 5e2:	bc 4e       	sbci	r27, 0xEC	; 236
+ 5e4:	2c 93       	st	X, r18
+ 5e6:	2d e9       	ldi	r18, 0x9D	; 157
+ 5e8:	24 bf       	out	0x34, r18	; 52
+ 5ea:	23 e0       	ldi	r18, 0x03	; 3
+ 5ec:	20 83       	st	Z, r18
+ 5ee:	01 96       	adiw	r24, 0x01	; 1
+ 5f0:	bf 91       	pop	r27
+ 5f2:	af 91       	pop	r26
+ 5f4:	08 95       	ret
+
+000005f6 <_exit>:
+ 5f6:	f8 94       	cli
+
+000005f8 <__stop_program>:
+ 5f8:	ff cf       	rjmp	.-2      	; 0x5f8 <__stop_program>
